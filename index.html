@@ -448,7 +448,7 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="test" class="view" hidden>
-  <div class="card"><div class="nextck"><small>Next check</small><b>To be announced</b><span>Divisibility, primes, HCF and LCM</span></div><h2>Test prep</h2><p><b>Coming soon!</b> We haven’t covered all the topics yet.</p><p class="small">Until then, try <a href="#practice">Practice</a> and <a href="#games">Games</a>.</p><div id="quiz" hidden></div></div>
+  <div class="card"><div class="nextck"><small>Next check · Term 2 summative test</small><b>Wednesday 16 December</b><span>BIDMAS, plotting, divisibility rules, listing factors, prime decomposition</span></div><h2>Test prep</h2><p><b>Coming soon!</b> We haven’t covered all the topics yet.</p><p class="small">Until then, try <a href="#practice">Practice</a> and <a href="#games">Games</a>.</p><div id="quiz" hidden></div></div>
 </section>
 </main>
 <footer>S1 Maths with Mr Oreste</footer>
@@ -1281,7 +1281,7 @@ gameHub($('#gpick'),$('#gpanel'),{
   sl:{topic:'Integers and BIDMAS',title:'Snakes and Ladders',emo:'🐍',desc:'Race the robot: answer right to climb.',cls:'g-green',run:snakes}});
 </script><script>
 /* ===== map home, pop-up windows, sheets grouped by block ===== */
-const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Primes, HCF and LCM", "detail": "Divisibility, primes, prime factors, HCF and LCM", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Check", "date": "date to be announced", "short": "To be announced", "done": false}}, {"label": "Weeks 10–11", "topic": "BIDMAS and coordinates", "detail": "Integers, BIDMAS, coordinates", "weeks": [10, 11], "practice": "b1", "check": {"name": "Test", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#wsheets"};
+const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Primes, HCF and LCM", "detail": "Divisibility, primes, prime factors, HCF and LCM", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Summative test", "date": "Wednesday 16 December", "short": "Wed 16 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "BIDMAS and coordinates", "detail": "Integers, BIDMAS, coordinates", "weeks": [10, 11], "practice": "b1", "check": {"name": "Test", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#wsheets"};
 const sheetRow=([,,t,id,ans,tag])=>`<div class="sheet"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
 const sheetsFor=w=>SHEETS.map((x,i)=>[x,i]).filter(([x])=>x[0]===w).sort(([a,i],[b,j])=>lastL(b[1])-lastL(a[1])||i-j).map(([x])=>x);
 const weeksHtml=ws=>ws.slice().sort((a,b)=>b-a).filter(w=>sheetsFor(w).length).map(w=>`<h3>Week ${w}</h3>`+sheetsFor(w).map(sheetRow).join('')).join('');
