@@ -364,7 +364,14 @@ h3.gfold:first-child{margin-top:.4rem}
 .seg{display:flex;padding:4px;border-radius:14px;background:var(--tealbg);margin:0 0 14px}
 .seg a{flex:1;text-align:center;padding:9px 0;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
 .seg a.on{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-/* test prep: coming soon */
+/* practice topic picker */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:.5rem 0 .9rem}
+@media(min-width:560px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pg{font:inherit;display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.pg b{font-weight:600;font-size:.95rem}.pg .pge{font-size:1.25rem}
+.pg.on{border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+#pchips{padding-bottom:.9rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
+/* test prep */
 .nextck{background:var(--sky);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .nextck small{display:block;color:var(--soft)}
 .nextck b{display:block;font-size:1.35rem}
@@ -443,8 +450,8 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="practice" class="view" hidden>
-  <div class="card"><h2>Practice</h2><p class="small">Pick a topic. Write your working in your notebook.</p>
-    <div class="chips" id="pchips"></div><div id="ppanel"></div></div>
+  <div class="card"><h2>Practice</h2><p class="small">Pick a topic, then an activity. Write your working in your notebook.</p>
+    <div class="pgrid" id="pgroups"></div><div class="chips" id="pchips"></div><div id="ppanel"></div></div>
 </section>
 
 <section id="games" class="view" hidden>
@@ -452,7 +459,7 @@ h3.gfold:first-child{margin-top:.4rem}
 </section>
 
 <section id="test" class="view" hidden>
-  <div class="card"><div class="nextck"><small>Next check · Term 2 summative test</small><b>Wednesday 16 December</b><span>BIDMAS, plotting, divisibility rules, listing factors, prime decomposition</span></div><h2>Test prep</h2><p><b>Coming soon!</b> We haven’t covered all the topics yet.</p><p class="small">Until then, try <a href="#practice">Practice</a> and <a href="#games">Games</a>.</p><div id="quiz" hidden></div></div>
+  <div class="card"><div class="nextck"><small>Next check · Term 2 summative test</small><b>Wednesday 16 December</b><span>BIDMAS, plotting, divisibility rules, listing factors, prime decomposition</span></div><h2>Test prep</h2><div id="quiz"></div></div>
 </section>
 </main>
 <footer>S1 Maths with Mr Oreste</footer>
@@ -536,7 +543,7 @@ function quiz(el,makeList,intro){
       const rev=Object.entries(by).filter(([,v])=>v[0]<v[1]).map(([t])=>t);
       const msg=pct>=.9?'Excellent — you are ready!':pct>=.7?'Good work. A little more practice on the topics below.':pct>=.5?'You are getting there. Practise the topics below, then try again.':'Keep going! Use the Practice tab on the topics below, then try a new set.';
       el.innerHTML=`<div class="result"><div class="big">${score} / ${res.length}</div><p>${msg}</p><table class="tt">${Object.entries(by).map(([t,v])=>`<tr><td>${v[0]===v[1]?'✅':'🔁'} ${t}</td><td class="r">${v[0]} / ${v[1]}</td></tr>`).join('')}</table>`+
-        (rev.length?`<p><b>Revise first:</b> ${rev.join(', ')}</p>`:'<p>Nothing to revise from this round.</p>')+'<div class="row" style="justify-content:center"><button type="button" class="btn">Try a new set</button></div></div>';
+        (rev.length?`<p><b>Revise first:</b> ${rev.join(', ')}</p>`:'<p>Nothing to revise from this round.</p>')+'<div class="row" style="justify-content:center"><button type="button" class="btn">Try a new set</button><a class="btn ghost" href="#practice">Go to Practice</a></div></div>';
       $('.btn',el).onclick=start};
     show()}
   home();
@@ -640,12 +647,12 @@ const quadName=(x,y)=>!x||!y?(!x&&!y?'the origin':!x?'on the y-axis':'on the x-a
 const walk=(x,y)=>`${x?`${Math.abs(x)} ${x>0?'right':'left'}`:'0 along'}, then ${y?`${Math.abs(y)} ${y>0?'up':'down'}`:'0 up or down'}`;
 const parsePt=s=>{const m=String(s).replace(/[−–]/g,'-').replace(/\s/g,'').match(/^\(?(-?\d+)[,;](-?\d+)\)?$/);return m?[+m[1],+m[2]]:null};
 const readPt=()=>{let x,y;do{x=rnd(-N,N);y=rnd(-N,N)}while(x===y||(!x&&!y));
- return{topic:'Coordinates',ph:'(x, y)',q:`<p>Write the coordinates of point <b>P</b>.</p><div class="gridbox">${grid([{x,y,l:'P'}])}</div>`,
+ return{topic:'Plotting',ph:'(x, y)',q:`<p>Write the coordinates of point <b>P</b>.</p><div class="gridbox">${grid([{x,y,l:'P'}])}</div>`,
   check:v=>{const p=parsePt(v);if(!p)return{bad:true,msg:'Write it like (3, −2).'};if(p[0]===x&&p[1]===y)return{ok:true};if(p[0]===y&&p[1]===x)return{msg:'You swapped the numbers, like Johnny! Along first, then up or down.'};return{msg:''}},
   sol:`From the origin: ${walk(x,y)}. P = <b>(${fmt(x)}, ${fmt(y)})</b>, in ${quadName(x,y)}.`}};
 const quadQ=()=>{let x=rndNZ(-6,6),y=rndNZ(-6,6);if(Math.random()<.15)x=0;else if(Math.random()<.15)y=0;
  const opts=['First (top right)','Second (top left)','Third (bottom left)','Fourth (bottom right)','On an axis'];const ans=!x||!y?4:x>0&&y>0?0:x<0&&y>0?1:x<0?2:3;
- return{topic:'Coordinates',q:`<p>Where is the point <b>(${fmt(x)}, ${fmt(y)})</b>?</p>`,choices:opts,ans,sol:`Go ${walk(x,y)}: the point is in ${quadName(x,y)}.`}};
+ return{topic:'Plotting',q:`<p>Where is the point <b>(${fmt(x)}, ${fmt(y)})</b>?</p>`,choices:opts,ans,sol:`Go ${walk(x,y)}: the point is in ${quadName(x,y)}.`}};
 
 function plotGame(el){let tx,ty,placed,first;
  el.innerHTML=`<div class="score"><span class="sc"></span><span class="st"></span></div><div class="q"></div><div class="gridbox"></div><div class="fb" aria-live="polite"></div><div class="row"><button type="button" class="btn chk">Check</button><button type="button" class="btn ghost next">Next point →</button></div>`;
@@ -659,13 +666,110 @@ function plotGame(el){let tx,ty,placed,first;
   else{fb.className='fb bad';fb.innerHTML=`✗ Not quite. ${placed.x===ty&&placed.y===tx?'You swapped the numbers. ':''}Q is ${walk(tx,ty)} from the origin (teal point).`;draw({x:tx,y:ty,l:'Q'})}};
  $('.next',el).onclick=next;next()}
 
+/* ---------- divisibility, factors, primes ---------- */
+const ntPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const ntFactors=n=>{const f=[];for(let i=1;i<=n;i++)if(n%i===0)f.push(i);return f};
+const ntPF=n=>{const f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n=n/p}if(n>1)f.push(n);return f};
+const ntIndex=f=>{const m={};f.forEach(p=>m[p]=(m[p]||0)+1);return Object.keys(m).map(Number).sort((a,b)=>a-b).map(p=>p+(m[p]>1?`<sup>${m[p]}</sup>`:'')).join(' × ')};
+const ntProd=f=>f.reduce((a,b)=>a*b,1);
+const digitSum=n=>String(n).split('').reduce((s,d)=>s+ +d,0);
+const stepsHtml=(lines,last)=>`<div class="steps">${lines.map(l=>`<div>${l}</div>`).join('')}${last?`<div><b>${last}</b></div>`:''}</div>`;
+
+const DV={2:'the last digit is 0, 2, 4, 6 or 8',3:'the sum of the digits is divisible by 3',5:'the last digit is 0 or 5',10:'the last digit is 0'};
+const dvWhy=(n,d)=>{const ok=n%d===0;
+ if(d===3)return `${String(n).split('').join(' + ')} = ${digitSum(n)}, and ${digitSum(n)} ${ok?'is':'is not'} divisible by 3.`;
+ return `The last digit is ${n%10}, so ${n} ${ok?'is':'is not'} divisible by ${d}.`};
+const dvYesNo=()=>{const d=pick([2,3,3,5,10]);let n=rnd(100,9999);
+ if(Math.random()<.5){n=n-n%d;if(n<100)n+=d}else if(n%d===0)n+=1;
+ const ok=n%d===0;
+ return{topic:'Divisibility rules',q:`<p>Is <b>${n}</b> divisible by <b>${d}</b>?</p>`,choices:['Yes','No'],ans:ok?0:1,sol:`Rule for ${d}: ${DV[d]}. ${dvWhy(n,d)}`}};
+const dvWhich=()=>{const d=pick([2,3,3,5,10]);const good=d*rnd(Math.ceil(100/d),Math.floor(999/d));const used=new Set([good]),bad=[];
+ while(bad.length<3){const x=rnd(100,999);if(x%d!==0&&!used.has(x)){used.add(x);bad.push(x)}}
+ const opts=shuffle([good,...bad]);
+ return{topic:'Divisibility rules',q:`<p>Which of these numbers is divisible by <b>${d}</b>?</p>`,choices:opts.map(String),ans:opts.indexOf(good),sol:`Rule for ${d}: ${DV[d]}. ${dvWhy(good,d)}`}};
+const dvAll=()=>{const m=pick([1,2,3,5,6,10,15,30]);const n=m*rnd(Math.ceil(100/m),Math.floor(1999/m));
+ const ds=[2,3,5,10],yes=ds.filter(d=>n%d===0);
+ return{topic:'Divisibility rules',ph:'for example 2, 5',q:`<p>Which of <b>2, 3, 5 and 10</b> is <b>${n}</b> divisible by?</p><p class="small">Write the numbers with commas, or write none.</p>`,
+  check:v=>{const s=String(v).toLowerCase();let e;if(/none|\bno\b/.test(s))e=[];else{const t=s.match(/\d+/g);if(!t)return{bad:true,msg:'Write numbers like 2, 5, or write none.'};e=[...new Set(t.map(Number))]}
+   if(e.some(x=>!ds.includes(x)))return{bad:true,msg:'Choose from 2, 3, 5 and 10.'};
+   return e.slice().sort((a,b)=>a-b).join()===yes.join()?{ok:true}:{msg:''}},
+  sol:stepsHtml(ds.map(d=>`by ${d}: ${dvWhy(n,d)} ${n%d===0?'✓':'✗'}`),`${n} is divisible by ${yes.length?yes.join(', '):'none of them'}.`)}};
+const dvMissing=()=>{for(;;){const d=pick([3,3,3,2,5,10]),len=rnd(3,4),digs=[];for(let i=0;i<len;i++)digs.push(rnd(i?0:1,9));
+ const pos=d===3?rnd(0,len-1):len-1;const val=x=>{const a=digs.slice();a[pos]=x;return +a.join('')};
+ const valid=[];for(let x=pos===0?1:0;x<=9;x++)if(val(x)%d===0)valid.push(x);
+ if(!valid.length||valid.length>5)continue;
+ const shown=digs.map((x,i)=>i===pos?'□':x).join(' '),others=digs.filter((_,i)=>i!==pos);
+ const why=d===3?`The other digits add up to ${others.reduce((a,b)=>a+b,0)}. The box must make the total a multiple of 3.`:`Rule for ${d}: ${DV[d]}.`;
+ return{topic:'Divisibility rules',ph:'Digit',q:`<p>Which digit can go in the box so that the number is divisible by <b>${d}</b>?</p><div class="expr">${shown}</div>`,
+  check:v=>{const n=parseNum(v);if(n===null||!Number.isInteger(n)||n<0||n>9)return{bad:true,msg:'Type one digit, from 0 to 9.'};return valid.includes(n)?{ok:true}:{msg:''}},
+  sol:`<p>${why}</p><p>Digits that work: <b>${valid.join(', ')}</b>. Any of them is correct.</p>`}}};
+
+const FN=[12,16,18,20,24,28,30,32,36,40,42,45,48,50,54,56,60,64,72,80,84,90,96,100];
+const fPairs=n=>{const o=[];for(let i=1;i*i<=n;i++)if(n%i===0)o.push(`${i} × ${n/i}`);return o.join(', ')};
+const fSol=n=>`<p>Find the pairs that multiply to ${n}:</p>`+stepsHtml([fPairs(n)],`Factors of ${n}: ${ntFactors(n).join(', ')}`);
+const fList=()=>{const n=pick(FN),f=ntFactors(n);
+ return{topic:'Listing factors',ph:'1, 2, 3, …',q:`<p>List all the factors of <b>${n}</b>.</p><p class="small">Write the numbers with commas.</p>`,
+  check:v=>{const t=String(v).match(/\d+/g);if(!t)return{bad:true,msg:'Write the numbers with commas, like 1, 2, 3.'};const s=[...new Set(t.map(Number))];
+   const w=s.filter(x=>!x||n%x!==0);if(w.length)return{msg:`${w[0]} is not a factor of ${n}: ${n} ÷ ${w[0]} does not come out exactly.`};
+   return s.length<f.length?{msg:'Everything you wrote is a factor, but some are missing. Look for pairs that multiply to '+n+'.'}:{ok:true}},
+  sol:fSol(n)}};
+const fCount=()=>{const n=pick(FN),f=ntFactors(n);
+ return{topic:'Listing factors',q:`<p>How many factors does <b>${n}</b> have?</p>`,check:numCheck(f.length),sol:fSol(n)+`<p>That is <b>${f.length}</b> factors.</p>`}};
+const fIs=()=>{const n=pick(FN),f=ntFactors(n);const good=shuffle(f.filter(x=>x>1&&x<n)).slice(0,3);let x;do{x=rnd(3,Math.floor(n/2)+2)}while(n%x===0);
+ const opts=shuffle([...good,x]);
+ return{topic:'Listing factors',q:`<p>Which of these is <b>not</b> a factor of <b>${n}</b>?</p>`,choices:opts.map(String),ans:opts.indexOf(x),sol:`${n} ÷ ${x} does not come out exactly (remainder ${n%x}), so ${x} is not a factor. The others divide ${n} exactly.`}};
+
+const PR=[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113];
+const COMP=[21,27,33,39,49,51,57,63,69,77,87,91,93,111,117,119,121,123,133,143,147,161];
+const pPrime=()=>{const prime=Math.random()<.5,n=prime?pick(PR):pick(COMP);
+ const ps=[2,3,5,7,11].filter(p=>p*p<=n);
+ return{topic:'Prime decomposition',q:`<p>Is <b>${n}</b> a prime number?</p>`,choices:['Prime','Not prime'],ans:prime?0:1,
+  sol:prime?`None of ${ps.join(', ')} divides ${n} exactly, so ${n} is prime.`:`${n} = ${ntPF(n)[0]} × ${n/ntPF(n)[0]}, so it has a factor other than 1 and itself. It is not prime.`}};
+function parsePF(s){s=String(s).replace(/[x*·⋅]/gi,'×');const sp={'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6};
+ const parts=s.split('×').map(t=>t.trim()).filter(Boolean);if(!parts.length)return null;const out=[];
+ for(const t of parts){const m=t.match(/^(\d+)\s*(?:\^\s*(\d+)|([²³⁴⁵⁶]))?$/);if(!m)return null;const e=m[2]?+m[2]:m[3]?sp[m[3]]:1;if(e<1||e>12)return null;for(let i=0;i<e;i++)out.push(+m[1])}return out}
+const ladder=n=>{const f=ntPF(n);let cur=n;const lines=f.map(p=>{const l=cur===p?`${cur} is prime`:`${cur} = ${p} × ${cur/p}`;cur/=p;return l});
+ const idx=ntIndex(f);return stepsHtml(lines,`${n} = ${f.join(' × ')}${idx!==f.join(' × ')?' = '+idx:''}`)};
+const pDecomp=()=>{let n;do{n=rnd(12,150)}while(ntPrime(n));
+ return{topic:'Prime decomposition',ph:'2 × 3 × 5',q:`<p>Write <b>${n}</b> as a product of prime numbers.</p><p class="small">You can write 2 × 2 × 3 or 2² × 3.</p>`,
+  check:v=>{const f=parsePF(v);if(!f)return{bad:true,msg:'Write it like 2 × 2 × 3 (or 2² × 3).'};
+   const p=ntProd(f);if(p!==n)return{msg:`Multiply your numbers: you get ${p}, not ${n}.`};
+   const np=f.find(x=>!ntPrime(x));if(np)return{msg:`${np} is not a prime number. Keep splitting it.`};return{ok:true}},
+  sol:ladder(n)}};
+const pBuild=()=>{let f;do{f=[];const k=rnd(3,5);for(let i=0;i<k;i++)f.push(pick([2,2,3,3,5,7]));f.sort((a,b)=>a-b)}while(ntProd(f)>500||new Set(f).size===f.length);
+ const v=ntProd(f);return{topic:'Prime decomposition',q:`<p>Work out the number.</p><div class="expr">${ntIndex(f)}</div>`,check:numCheck(v),sol:stepsHtml([ntIndex(f),f.join(' × ')],`= ${v}`)}};
+const pChoose=()=>{let n,f;do{n=rnd(24,180);f=ntPF(n)}while(f.length<3);const correct=ntIndex(f),set=new Set([correct]),bad=[];
+ const nextP={2:3,3:5,5:7,7:11,11:13,13:17};
+ const tries=[()=>{const g=f.slice();const a=g.pop(),b=g.pop();g.push(a*b);return ntIndex(g)},
+  ()=>{const g=f.slice();const i=rnd(0,g.length-1);g[i]=nextP[g[i]]||g[i]+2;return ntIndex(g)},
+  ()=>{const g=f.slice();g.splice(rnd(0,g.length-1),1);return ntIndex(g)},
+  ()=>{const g=f.slice();g.push(pick([2,3]));return ntIndex(g)}];
+ let guard=0;while(bad.length<3&&guard++<60){const s=pick(tries)();if(!set.has(s)){set.add(s);bad.push(s)}}
+ const opts=shuffle([correct,...bad]);
+ return{topic:'Prime decomposition',q:`<p>Which one is <b>${n}</b> written as a product of primes?</p>`,choices:opts,ans:opts.indexOf(correct),sol:ladder(n)+'<p class="small">Check two things: every number is prime, and the product is '+n+'.</p>'}};
+
 /* ---------- wire up ---------- */
-chipPanel($('#pchips'),$('#ppanel'),{
- b1:{label:'BIDMAS: × and ÷ first',gen:bidmas(1)},b2:{label:'BIDMAS: brackets',gen:bidmas(2)},b3:{label:'BIDMAS: powers',gen:bidmas(3)},bm:{label:'BIDMAS: mixed',gen:bidmas(0)},
- sg:{label:'Signs',gen:signs},ab:{label:'Absolute value and distance',gen:absval},jo:{label:'Is Johnny right?',gen:johnny},
- cr:{label:'Coordinates: read',gen:readPt},cp:{label:'Coordinates: plot',fn:plotGame},cq:{label:'Which quadrant?',gen:quadQ}});
-quiz($('#quiz'),()=>[bidmas(1),bidmas(1),bidmas(2),bidmas(3),signs,signs,johnny,johnny,absval,absval,quadQ,readPt],
- '12 questions, one try each. <b>No calculator!</b>');
+const PRACTICE=[
+ {id:'bidmas',emo:'🧮',label:'BIDMAS',items:[{k:'b1',l:'× and ÷ first',gen:bidmas(1)},{k:'b2',l:'Brackets',gen:bidmas(2)},{k:'b3',l:'Powers',gen:bidmas(3)},{k:'bm',l:'Mixed',gen:bidmas(0)}]},
+ {id:'plot',emo:'📍',label:'Plotting',items:[{k:'cr',l:'Read a point',gen:readPt},{k:'cp',l:'Plot a point',fn:plotGame},{k:'cq',l:'Which quadrant?',gen:quadQ}]},
+ {id:'div',emo:'✅',label:'Divisibility rules',items:[{k:'dy',l:'Yes or no?',gen:dvYesNo},{k:'dw',l:'Which number?',gen:dvWhich},{k:'da',l:'Which rules work?',gen:dvAll},{k:'dm',l:'Missing digit',gen:dvMissing}]},
+ {id:'fac',emo:'🔢',label:'Listing factors',items:[{k:'fl',l:'List the factors',gen:fList},{k:'fc',l:'How many factors?',gen:fCount},{k:'fi',l:'Which is not a factor?',gen:fIs}]},
+ {id:'prime',emo:'🧩',label:'Prime decomposition',items:[{k:'pp',l:'Prime or not?',gen:pPrime},{k:'pd',l:'Write as primes',gen:pDecomp},{k:'pc',l:'Choose the right one',gen:pChoose},{k:'pb',l:'Work out the number',gen:pBuild}]},
+ {id:'neg',emo:'➖',label:'Negatives',items:[{k:'sg',l:'Signs',gen:signs},{k:'ab',l:'Absolute value and distance',gen:absval},{k:'jo',l:'Is Johnny right?',gen:johnny}]}];
+function practiceHub(groups){const gEl=$('#pgroups'),cEl=$('#pchips'),pEl=$('#ppanel'),by={};let cur=null;
+ groups.forEach(g=>g.items.forEach(it=>by[it.k]={g,it}));
+ gEl.innerHTML=groups.map(g=>`<button type="button" class="pg" data-g="${g.id}" aria-pressed="false"><span class="pge" aria-hidden="true">${g.emo}</span><b>${g.label}</b></button>`).join('');
+ const go=k=>{const{g,it}=by[k];
+  if(cur!==g){cur=g;$$('.pg',gEl).forEach(b=>{const on=b.dataset.g===g.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+   cEl.innerHTML=g.items.map(x=>`<button type="button" class="chip" data-k="${x.k}">${x.l}</button>`).join('')}
+  $$('.chip',cEl).forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+  it.fn?it.fn(pEl):run(pEl,it.gen)};
+ gEl.onclick=e=>{const b=e.target.closest('.pg');if(b){userActed=true;go(groups.find(g=>g.id===b.dataset.g).items[0].k)}};
+ cEl.onclick=e=>{const c=e.target.closest('.chip');if(c){userActed=true;go(c.dataset.k)}};
+ window.practiceGo=go;go(groups[0].items[0].k)}
+practiceHub(PRACTICE);
+quiz($('#quiz'),()=>[bidmas(1),bidmas(2),bidmas(3),readPt,readPt,quadQ,dvYesNo,dvAll,dvMissing,fList,fIs,fCount,pPrime,pDecomp,pDecomp],
+ '15 questions on the five test topics: BIDMAS, plotting, divisibility rules, listing factors and prime decomposition. One try each. <b>No calculator!</b>');
 tabs();
 </script><script>const GK={best(k,v){try{const o=+localStorage.getItem('g_'+k)||0;if(v!==undefined&&v>o){localStorage.setItem('g_'+k,v);return v}return Math.max(o,v||0)}catch(e){return v||0}}};
 function overlay(stage,html,btnText,onBtn){const o=document.createElement('div');o.className='ovl';o.innerHTML=html+(btnText?`<button type="button" class="btn">${btnText}</button>`:'');stage.appendChild(o);if(btnText)$('.btn',o).onclick=()=>{o.remove();onBtn()};return o}
@@ -1287,7 +1391,7 @@ gameHub($('#gpick'),$('#gpanel'),{
   sl:{topic:'Integers and BIDMAS',title:'Snakes and Ladders',emo:'🐍',desc:'Race the robot: answer right to climb.',cls:'g-green',run:snakes}});
 </script><script>
 /* ===== map home, pop-up windows, sheets grouped by block ===== */
-const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Primes, HCF and LCM", "detail": "Divisibility, primes, prime factors, HCF and LCM", "weeks": [12, 13, 14, 15], "current": true, "practice": null, "check": {"name": "Summative test", "date": "Wednesday 16 December", "short": "Wed 16 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "BIDMAS and coordinates", "detail": "Integers, BIDMAS, coordinates", "weeks": [10, 11], "practice": "b1", "check": {"name": "Test", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#wsheets"};
+const SITE={"blocks": [{"label": "Weeks 12–15", "topic": "Primes, HCF and LCM", "detail": "Divisibility, primes, prime factors, HCF and LCM", "weeks": [12, 13, 14, 15], "current": true, "practice": "dy", "check": {"name": "Summative test", "date": "Wednesday 16 December", "short": "Wed 16 Dec", "done": false}}, {"label": "Weeks 10–11", "topic": "BIDMAS and coordinates", "detail": "Integers, BIDMAS, coordinates", "weeks": [10, 11], "practice": "b1", "check": {"name": "Test", "date": "Friday 13 November", "short": "Fri 13 Nov", "done": true}}], "sheetsEl": "#wsheets"};
 const sheetRow=([,,t,id,ans,tag,kind])=>`<div class="sheet${kind==='test'?' testrow':''}"><div class="ico">PDF</div><div class="name"><b>${t}${tag?` <span class="tag">${tag}</span>`:''}</b></div><div class="acts"><a class="btn ghost" href="sheets/${id}" target="_blank" rel="noopener">Sheet</a>${ans?`<a class="btn amber" href="sheets/${ans}" target="_blank" rel="noopener">Answers</a>`:''}</div></div>`;
 const sheetsFor=w=>SHEETS.map((x,i)=>[x,i]).filter(([x])=>x[0]===w).sort(([a,i],[b,j])=>lastL(b[1])-lastL(a[1])||i-j).map(([x])=>x);
 const weeksHtml=ws=>ws.slice().sort((a,b)=>b-a).filter(w=>sheetsFor(w).length).map(w=>`<h3>Week ${w}</h3>`+sheetsFor(w).map(sheetRow).join('')).join('');
@@ -1324,7 +1428,7 @@ function openPop(html,small){const p=$('#pop'),c=$('.popcard',p);$('#popbody').i
 function closePop(){const p=$('#pop');if(p.hidden)return;p.hidden=true;document.body.classList.remove('noscroll');if(popFrom&&popFrom.focus)popFrom.focus()}
 function openBlock(i){const b=SITE.blocks[i],c=b.check;const list=weeksHtml(b.weeks);
   const ck=c?(c.done?`<div class="pcard chkc"><span class="pi">${ico(IC.tick)}</span><span><b>${c.name} · ${c.date}</b><small>Done</small></span></div>`
-    :`<a class="pcard chkc" href="#test"><span class="pi">${ico(IC.flag)}</span><span><b>${c.name} · ${c.date}</b><small>Test prep: coming soon</small></span></a>`):'';
+    :`<a class="pcard chkc" href="#test"><span class="pi">${ico(IC.flag)}</span><span><b>${c.name} · ${c.date}</b><small>Test prep: 15 practice questions</small></span></a>`):'';
   const pr=b.practice?`<a class="pcard prac" href="#practice" data-chip="${b.practice}"><span class="pi">${ico(IC.pen)}</span><span><b>Practise these topics</b><small>New questions every time</small></span></a>`:'';
   openPop(`<div class="pophead"><small>${b.label}</small><h2 id="poptitle">${b.topic}</h2><p class="small" style="margin:.2rem 0 0">${b.detail}</p></div>${ck||pr?`<div class="popacts">${ck}${pr}</div>`:''}${list||'<p class="soonbox">New sheets coming soon</p>'}`)}
 function openCheck(i){const b=SITE.blocks[i],c=b.check;
@@ -1332,7 +1436,7 @@ function openCheck(i){const b=SITE.blocks[i],c=b.check;
 
 $('#mapin').addEventListener('click',e=>{const t=e.target.closest('.stop');if(!t||t.disabled)return;if(t.dataset.blk)openBlock(+t.dataset.blk);else if(t.dataset.chk)openCheck(+t.dataset.chk)});
 $('#pop').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePop();return}
-  const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>{const c=$(`#pchips .chip[data-k="${chip}"]`);if(c)c.click()},0)}});
+  const a=e.target.closest('a[href^="#"]');if(a){const chip=a.dataset.chip;closePop();if(chip)setTimeout(()=>practiceGo(chip),0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 addEventListener('hashchange',()=>{closePop();if(location.hash==='#map'||!location.hash){mapW=0;drawMap()}});
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(drawMap,120)});
